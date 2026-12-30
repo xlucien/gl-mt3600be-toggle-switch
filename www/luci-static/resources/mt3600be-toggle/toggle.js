@@ -18,7 +18,7 @@
     var FUNC_LABEL = { none: '无功能', proxy: '代理', wifi: 'Wi-Fi', led: 'LED' };
     var PROXY_NAME = {
         auto: '自动', passwall: 'PassWall', passwall2: 'PassWall2', openclash: 'OpenClash',
-        ssrplus: 'SSR Plus+', nikki: 'Nikki', daed: 'Daed', homeproxy: 'HomeProxy', mihomo: 'Mihomo'
+        ssrplus: 'SSR Plus+', nikki: 'Nikki', daed: 'DAED', honk: 'Honk', homeproxy: 'HomeProxy', mihomo: 'Mihomo'
     };
     var PROXY_STATE = {
         running: { t: '运行中', c: 'run' },

@@ -23,7 +23,7 @@ is_custom() {
 
 valid_target() {
 	case "$1" in
-		auto|passwall|passwall2|openclash|ssrplus|nikki|daed|homeproxy|mihomo) return 0 ;;
+		auto|passwall|passwall2|openclash|ssrplus|nikki|daed|honk|homeproxy|mihomo) return 0 ;;
 	esac
 	is_custom "$1"
 }
@@ -36,6 +36,7 @@ service_for() {
 		ssrplus) echo shadowsocksr ;;
 		nikki) echo nikki ;;
 		daed) echo daed ;;
+	honk) echo honk ;;
 		homeproxy) echo homeproxy ;;
 		mihomo) [ -x /etc/init.d/mihomo ] && echo mihomo || echo mihomo-tproxy ;;
 		*) is_custom "$1" && echo "$1" ;;
@@ -74,6 +75,7 @@ configured() {
 			;;
 		nikki) value="$(uci -q get nikki.config.enabled)" ;;
 		daed) value="$(uci -q get daed.config.enabled)" ;;
+	honk) value="$(uci -q get honk.main.enabled)" ;;
 		homeproxy) value="$(uci -q get homeproxy.config.enabled)" ;;
 		mihomo)
 			value="$(uci -q get mihomo.config.enabled)"
@@ -101,6 +103,7 @@ running() {
 		ssrplus) pgrep -f 'ssr-redir|ss-redir|ssrplus|/tmp/etc/ssr' >/dev/null 2>&1 ;;
 		nikki) pgrep -f '/etc/nikki/|mihomo.*nikki' >/dev/null 2>&1 ;;
 		daed) pidof daed >/dev/null 2>&1 || pidof dae >/dev/null 2>&1 ;;
+	honk) pidof honk-core >/dev/null 2>&1 ;;
 		homeproxy) pgrep -f '/etc/homeproxy/|sing-box.*homeproxy' >/dev/null 2>&1 ;;
 		mihomo) pgrep -f 'mihomo.*tproxy|mihomo-tproxy' >/dev/null 2>&1 ;;
 	esac
@@ -108,7 +111,7 @@ running() {
 
 detect_one() {
 	local mode="$1" item found='' count=0
-	for item in passwall passwall2 openclash ssrplus nikki daed homeproxy mihomo; do
+	for item in passwall passwall2 openclash ssrplus nikki daed honk homeproxy mihomo; do
 		installed "$item" || continue
 		case "$mode" in
 			running) running "$item" || continue ;;
@@ -171,7 +174,8 @@ set_configured() {
 			uci -q get daed.config.enabled >/dev/null && uci -q set "daed.config.enabled=$value"
 			package=daed
 			;;
-		homeproxy) uci -q set "homeproxy.config.enabled=$value"; package=homeproxy ;;
+		honk) uci -q set "honk.main.enabled=$value"; package=honk ;;
+	homeproxy) uci -q set "homeproxy.config.enabled=$value"; package=homeproxy ;;
 		mihomo)
 			if uci -q get mihomo.config.enabled >/dev/null; then
 				uci -q set "mihomo.config.enabled=$value"; package=mihomo

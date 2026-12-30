@@ -4,13 +4,13 @@ import * as fs from 'fs';
 import { cursor } from 'uci';
 
 const cur = cursor();
-const proxy_targets = { auto: true, passwall: true, passwall2: true, openclash: true, ssrplus: true, nikki: true, daed: true, homeproxy: true, mihomo: true };
+const proxy_targets = { auto: true, passwall: true, passwall2: true, openclash: true, ssrplus: true, nikki: true, daed: true, honk: true, homeproxy: true, mihomo: true };
 const reset_actions = { wifi: true, led: true, reboot: true };
 // 「检测」按钮用的关键词表：一次收集系统里所有名字，再拿这张表去匹配。
 // 故意不含裸 "proxy"（会命中一堆无关脚本）。
 const SCAN_WORDS = [
     'passwall', 'openclash', 'clash', 'mihomo', 'ssrplus', 'shadowsocks', 'ss-libev',
-    'nikki', 'daed', 'homeproxy', 'xray', 'v2ray', 'singbox', 'sing-box',
+    'nikki', 'daed', 'honk', 'homeproxy', 'xray', 'v2ray', 'singbox', 'sing-box',
     'trojan', 'hysteria', 'naive', 'brook', 'gost', '3proxy', 'tuic', 'juicity'
 ];
 
@@ -86,7 +86,7 @@ function proxy_status(target) {
 // 注意：ucode 里不能写 `for (let x in [ 'a', 'b' ])` 直接遍历数组字面量（不生效），
 // 必须先把数组放进变量再遍历。
 function proxy_list() {
-    let targets = [ 'passwall', 'passwall2', 'openclash', 'ssrplus', 'nikki', 'daed', 'homeproxy', 'mihomo' ];
+    let targets = [ 'passwall', 'passwall2', 'openclash', 'ssrplus', 'nikki', 'daed', 'honk', 'homeproxy', 'mihomo' ];
     let list = [{ target: 'auto', state: 'auto', configured: false, running: false }];
     for (let target in targets)
         push(list, proxy_status(target));

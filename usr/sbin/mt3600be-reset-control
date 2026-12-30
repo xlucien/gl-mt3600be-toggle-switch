@@ -173,12 +173,16 @@ wifi_restore() {
 	[ "$found" -eq 1 ] || return 1
 	uci -q commit wireless
 	wifi reload >/dev/null 2>&1
-	wifi_heal
+	wifi_heal || return 1
 	uci -q delete mt3600be-toggle.reset_wifi_state
 	uci -q commit mt3600be-toggle
 }
 
 wifi_toggle() {
+	if [ "$(uci -q get mt3600be-toggle.reset_wifi_state.pending)" = 1 ]; then
+		if wifi_restore; then echo wifi_restored; else echo wifi_restore_failed; return 1; fi
+		return 0
+	fi
 	local any_enabled=0
 	config_load wireless
 	reset_check_radio() {
@@ -198,7 +202,7 @@ wifi_toggle() {
 
 led_toggle() {
 	local name path value max any=0
-	name="$(uci -q get mt3600be-toggle.main.led_name)"; [ -n "$name" ] || name='white:status'
+	name='blue:status'
 	for word in $name; do
 		path="/sys/class/leds/$word"
 		[ -r "$path/brightness" ] && [ -w "$path/brightness" ] || continue

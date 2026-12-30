@@ -1,8 +1,8 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=toggle-switch-mt3600be
-PKG_VERSION:=1.0.0
-PKG_RELEASE:=1
+PKG_VERSION:=1.1.0
+PKG_RELEASE:=2
 PKG_LICENSE:=MIT
 PKG_MAINTAINER:=Louis
 
@@ -55,6 +55,8 @@ define Package/toggle-switch/install
 	$(INSTALL_DATA) ./usr/share/ucode/luci/controller/toggle.uc $(1)/usr/share/ucode/luci/controller/toggle.uc
 	$(INSTALL_DATA) ./usr/share/luci/menu.d/toggle-switch.json $(1)/usr/share/luci/menu.d/toggle-switch.json
 	$(INSTALL_DATA) ./usr/share/ucode/luci/template/toggle.ut $(1)/usr/share/ucode/luci/template/toggle.ut
+	$(INSTALL_DIR) $(1)/www/luci-static/resources/mt3600be-toggle
+	$(INSTALL_DATA) ./www/luci-static/resources/mt3600be-toggle/toggle.js $(1)/www/luci-static/resources/mt3600be-toggle/toggle.js
 endef
 
 define Package/toggle-switch/postinst

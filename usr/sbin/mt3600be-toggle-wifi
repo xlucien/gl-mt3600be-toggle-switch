@@ -245,6 +245,7 @@ case "$1" in
 		logger -t "$TAG" 'saved current WiFi radio/SSID states'
 		;;
 	off)
+		[ "$(uci -q get mt3600be-toggle.wifi_state)" = wifi_state ] || "$0" snapshot || exit 1
 		TARGETS="$(wifi_target_list)"
 		if [ -z "$TARGETS" ]; then
 			# 总控：整机关无线（射频下电），与旧行为完全一致
@@ -278,7 +279,9 @@ case "$1" in
 		config_list_foreach wifi_state iface restore_iface
 		uci -q commit wireless
 		wifi reload >/dev/null 2>&1
-		wifi_heal
+		wifi_heal || exit 1
+		uci -q delete mt3600be-toggle.wifi_state
+		uci -q commit mt3600be-toggle
 		logger -t "$TAG" 'restored saved WiFi radio/SSID states'
 		;;
 	*)

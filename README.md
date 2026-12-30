@@ -15,7 +15,19 @@
 | --- | --- |
 | ![滑动开关页](docs/luci-paddle.png) | ![RESET 页](docs/luci-reset.png) |
 
-## 快速安装
+## APK 安装及默认设置
+
+适用于 GL.iNet GL-MT3600BE 的 ImmortalWrt 25.12。从 Releases 下载 APK 并复制到路由器的 /tmp。
+
+```sh
+apk add --allow-untrusted /tmp/toggle-switch-mt3600be-1.1.0-r2.apk
+```
+
+全新安装时，侧边拨杆默认无功能，RESET 单击、双击、三击默认全部禁用。在 LuCI 的「系统 → 按键控制」可分别配置拨杆与 RESET。RESET 的 LED 动作控制蓝灯，无线动作关闭或恢复双频 Wi-Fi。
+
+代理控制支持 Honk 和 DAED。安装对应代理后，在拨杆设置中选中目标并启用代理控制。按键控制 APK 不含代理核心。
+
+## 源码安装
 
 SSH 登录路由器后：
 
